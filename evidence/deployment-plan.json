@@ -75,9 +75,9 @@
       }
     ],
     "allowedTools": [
-      "available_slots",
-      "my_bookings",
-      "propose_booking"
+      "@available_slots",
+      "@my_bookings",
+      "@propose_booking"
     ],
     "maxIterations": 3,
     "maxTokens": 700,

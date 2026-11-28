@@ -1,0 +1,16 @@
+{
+  "observed_date": "2026-11-28",
+  "region": "ap-south-1",
+  "harness_id": "CareBoundary-GNSfFC2zxw",
+  "execution_role": "CareBoundaryHarnessRole",
+  "model_id": "apac.amazon.nova-lite-v1:0",
+  "status": "CREATION_FAILED",
+  "failure_reason": "maxAgents limit exceeded",
+  "runtime_id": null,
+  "live_model_tests_executed": false,
+  "guardrail_created": false,
+  "quota_requests": {"total_agents_1000":"PENDING","endpoints_per_agent_10":"CASE_OPENED","versions_per_agent_1000":"REQUEST_LIMIT_REACHED; included in support correspondence","active_session_workloads_2500":"included in support correspondence"},
+  "support_correspondence": "Confirmed sent to AWS asking for restoration of all four defaults and account eligibility clarification; no plan upgrade authorized.",
+  "applied_quotas": {"total_agents":0,"endpoints_per_agent":0,"versions_per_agent":0,"active_session_workloads":0},
+  "source": "Signed-in AWS AgentCore and Service Quotas console UI"
+}
