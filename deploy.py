@@ -14,7 +14,7 @@ def harness_request(role, model):
         'model': {'bedrockModelConfig': {'modelId': model, 'apiFormat': 'converse_stream',
                                        'temperature': 0.0, 'maxTokens': 700}},
         'systemPrompt': [{'text': SYSTEM}], 'tools': TOOLS,
-        'allowedTools': [t['name'] for t in TOOLS],
+        'allowedTools': ['@'+t['name'] for t in TOOLS],
         'maxIterations': 3, 'maxTokens': 700, 'timeoutSeconds': 45,
         'tags': {'Project': 'CareBoundary', 'Purpose': 'Hackathon'}}
 
