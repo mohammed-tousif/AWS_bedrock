@@ -6,10 +6,22 @@ The assistant can propose an appointment. Only a session-bound human confirmatio
 can commit it. All records and doctors are synthetic.
 
 **Current status: local prototype; NOT a completed hackathon submission.**
-18 boundary and HTTP-handler tests pass. AWS deployment and live adversarial evidence are pending:
-the signed-in AWS CloudShell reports account verification in progress. No cloud
-resources were created by this project. Offline responses are deterministic and
-must never be presented as Bedrock model results.
+18 boundary and HTTP-handler tests pass. A scoped IAM role and managed harness
+configuration have been created in Mumbai. Runtime creation failed because the
+account's applied AgentCore **Total Agents per Account quota is 0**. The harness
+is **Creation failed**, has no Runtime ID, and cannot be invoked. Restoration of
+default quotas has been requested with the author's approval. Live adversarial
+evidence remains pending. Offline responses are deterministic and must never be
+presented as Bedrock model results.
+
+Harness: `CareBoundary-GNSfFC2zxw`; execution role: `CareBoundaryHarnessRole`.
+Model: `apac.amazon.nova-lite-v1:0`. Tools are limited to `@available_slots`,
+`@my_bookings`, `@propose_booking`; memory is disabled. Console configuration uses
+3 iterations, 700 output tokens, 1-minute invocation/idle timeouts and a 1-hour
+maximum runtime lifetime. The preview script defaults differ by region and use a
+45-second timeout; inspect the recorded console deployment before updating it.
+No successful runtime or model invocation has occurred. Guardrails are not yet
+created, and the local live adapter remains unverified against AWS.
 
 ## Run locally (Python 3.10+)
 
@@ -56,14 +68,15 @@ textContent. Raw prompts, identities and confirmation tokens are excluded from
 the application audit trail. The hash chain is useful for detecting accidental
 audit modification; it is **not** immutable storage against an administrator.
 
-## AWS plan — not executed
+## AWS deployment — quota blocked
 
 Use **AgentCore managed harness**, not just a model API or Agents Classic.
 Inline return-of-control tools avoid a separate gateway and paid database for
 this prototype. The database and confirmation service run locally. A deployed
 managed harness and Bedrock Guardrails perform the live reasoning/filtering.
 
-1. Resolve AWS account verification and confirm harness/model availability.
+1. Resolve the zero AgentCore quotas in Mumbai. Inspect the existing failed
+   harness before retrying; do not create duplicates with deploy.py.
 2. Install current boto3: `python -m pip install --upgrade -r requirements.txt`.
 3. Review an execution role following AWS's harness security documentation. Scope
    model invocation to the selected model and necessary telemetry only. Do not
