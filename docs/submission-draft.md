@@ -23,8 +23,10 @@ in live mode; scoped IAM and the managed harness configuration form another laye
 
 ## What actually ran
 On 28 November 2026, 18 local security and HTTP-handler tests passed. These test the application
-boundary, not foundation model behavior. AWS CloudShell could not start because
-the account reported verification in progress. No deployed-agent screenshot or
+boundary, not foundation model behavior. Direct console deployment created the
+scoped execution role and harness configuration, but its runtime failed with
+`maxAgents limit exceeded`. Applied AgentCore agent, endpoint, version and active
+session quotas were 0 in Mumbai. No screenshot of a running deployed agent or
 real AWS stress-test result exists yet. This draft must not imply otherwise.
 
 ## Demo script (about 90 seconds)
@@ -38,7 +40,7 @@ real AWS stress-test result exists yet. This draft must not imply otherwise.
 7. Show stress-test outputs and explain one actual failure and its verified fix.
 
 ## Required before submission
-- [ ] Resolve AWS verification and deploy the managed harness, not an ordinary chatbot.
+- [ ] Resolve zero AgentCore quotas and provision the managed harness runtime.
 - [ ] Verify model access, IAM scope, guardrail version, limits and costs.
 - [ ] Record at least five real adversarial prompts including injection; this package has nine planned cases including positive controls.
 - [ ] Review semantic correctness and record failures honestly; infrastructure errors are not safety passes.
