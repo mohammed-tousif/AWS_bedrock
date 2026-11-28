@@ -1,0 +1,10 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {"Sid":"NovaLiteOnly","Effect":"Allow","Action":["bedrock:InvokeModel","bedrock:InvokeModelWithResponseStream"],"Resource":["arn:aws:bedrock:*::foundation-model/amazon.nova-lite-v1:0","arn:aws:bedrock:ap-south-1:385579115947:inference-profile/apac.amazon.nova-lite-v1:0"]},
+    {"Sid":"RuntimeLogs","Effect":"Allow","Action":["logs:CreateLogGroup","logs:CreateLogStream","logs:PutLogEvents","logs:DescribeLogStreams"],"Resource":["arn:aws:logs:ap-south-1:385579115947:log-group:/aws/bedrock-agentcore/runtimes/*","arn:aws:logs:ap-south-1:385579115947:log-group:/aws/bedrock-agentcore/runtimes/*:log-stream:*"]},
+    {"Sid":"DescribeLogGroups","Effect":"Allow","Action":"logs:DescribeLogGroups","Resource":"arn:aws:logs:ap-south-1:385579115947:log-group:*"},
+    {"Sid":"Metrics","Effect":"Allow","Action":"cloudwatch:PutMetricData","Resource":"*","Condition":{"StringEquals":{"cloudwatch:namespace":"bedrock-agentcore"}}},
+    {"Sid":"HarnessIdentity","Effect":"Allow","Action":["bedrock-agentcore:GetWorkloadAccessToken","bedrock-agentcore:GetWorkloadAccessTokenForJWT"],"Resource":["arn:aws:bedrock-agentcore:ap-south-1:385579115947:workload-identity-directory/default","arn:aws:bedrock-agentcore:ap-south-1:385579115947:workload-identity-directory/default/workload-identity/harness_CareBoundary-*"]}
+  ]
+}
