@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.db
+.env
+deployment.json
+evidence/live-*.json
